@@ -15,15 +15,28 @@ class CustomerListScreen extends StatelessWidget {
     final controller = Get.put(CustomerController());
     // fetch initial data
     controller.fetchFirst();
-
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
         elevation: 0,
-        title: const Text(
-          'Customers List',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        title: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: () {
+              // Page reload trigger
+              controller.fetchFirst(); 
+            },
+            child: const Text(
+              'Customers List',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ),
+
+
+
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
@@ -316,7 +329,7 @@ class CustomerListScreen extends StatelessWidget {
   }
 }
 
-//Search Section
+// Search Section
 class _SearchBar extends StatefulWidget {
   final CustomerController controller;
   const _SearchBar({required this.controller});
@@ -336,7 +349,7 @@ class _SearchBarState extends State<_SearchBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(  
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
         color: Colors.white,
